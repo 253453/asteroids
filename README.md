@@ -67,3 +67,15 @@
    ```bash
    python main.py
    ```
+
+## Структура проекта
+
+```text
+asteroids/
+├── .gitignore
+├── README.md
+├── requirements.txt
+├── main.py
+├── game.py
+├── objects.py
+└── settings.py

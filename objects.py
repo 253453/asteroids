@@ -83,8 +83,15 @@ class Asteroid:
 
         self.radius = random.randint(20, 45)
 
-        self.speed_x = random.uniform(-2, 2)
-        self.speed_y = random.uniform(-2, 2)
+        self.speed_x = random.uniform(
+            -settings.ASTEROID_MAX_SPEED,
+            settings.ASTEROID_MAX_SPEED
+        )
+
+        self.speed_y = random.uniform(
+            -settings.ASTEROID_MAX_SPEED,
+            settings.ASTEROID_MAX_SPEED
+        )
 
         self.angle = 0
         self.rotation_speed = random.uniform(-2, 2)

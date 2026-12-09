@@ -92,6 +92,7 @@ def main():
 
                         asteroids = []
                         bullets = []
+                        explosions = []
 
                         for i in range(settings.ASTEROID_COUNT):
                             x = random.randint(0, settings.WIDTH)
