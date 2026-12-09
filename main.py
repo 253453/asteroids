@@ -19,9 +19,14 @@ def main():
     pygame.display.set_caption(settings.WINDOW_TITLE)
 
     font = pygame.font.Font(None, 36)
+    title_font = pygame.font.Font(None, 80)
+    button_font = pygame.font.Font(None, 40)
 
     clock = pygame.time.Clock()
     running = True
+
+    game_started = False
+    game_over = False
 
     spaceship = Spaceship(
         settings.WIDTH // 2,
@@ -40,10 +45,22 @@ def main():
         asteroids.append(Asteroid(x, y))
 
     while running:
+        start_button = pygame.Rect(
+            settings.WIDTH // 2 - 100,
+            settings.HEIGHT // 2 + 50,
+            200,
+            60
+        )
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
 
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                if start_button.collidepoint(event.pos):
+                    if not game_started:
+                        game_started = True
+                        
+                    
             elif (
                 event.type == pygame.KEYDOWN
                 and event.key == pygame.K_SPACE
@@ -116,12 +133,68 @@ def main():
                 break
        
         if lives <= 0:
-            running = False
+            game_over = True
 
         for asteroid in asteroids:
             asteroid.update()
 
         screen.fill(settings.BLACK)
+
+        if game_over:
+            game_over_text = title_font.render(
+                "GAME OVER",
+                True,
+                settings.GREEN
+            )
+
+            game_over_rect = game_over_text.get_rect(
+                center=(
+                    settings.WIDTH // 2,
+                    settings.HEIGHT // 2
+                )
+            )
+
+            screen.blit(game_over_text, game_over_rect)
+
+            pygame.display.flip()
+            clock.tick(settings.FPS)
+            continue
+
+        if not game_started:
+            title_text = title_font.render(
+                "ASTEROIDS",
+                True,
+                settings.WHITE
+            )
+
+            title_rect = title_text.get_rect(
+                center=(settings.WIDTH // 2, settings.HEIGHT // 2 - 50)
+            )
+
+            screen.blit(title_text, title_rect)
+
+            pygame.draw.rect(
+                screen,
+                settings.GREEN,
+                start_button,
+                2
+            )
+
+            button_text = button_font.render(
+                "START",
+                True,
+                settings.WHITE
+            )
+
+            button_rect = button_text.get_rect(
+                center=start_button.center
+            )
+
+            screen.blit(button_text, button_rect)
+
+            pygame.display.flip()
+            clock.tick(settings.FPS)
+            continue
 
         spaceship.draw(screen)
 
