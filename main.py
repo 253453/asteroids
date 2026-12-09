@@ -45,6 +45,17 @@ def main():
 
         asteroids.append(Asteroid(x, y))
 
+    stars = []
+
+    for i in range(70):
+        stars.append({
+            "x": random.randint(0, settings.WIDTH),
+            "y": random.randint(0, settings.HEIGHT),
+            "speed": random.uniform(0.3, 1.2),
+            "size": random.randint(1, 2)
+        })
+
+
     while running:
         start_button = pygame.Rect(
             settings.WIDTH // 2 - 100,
@@ -179,6 +190,26 @@ def main():
 
         screen.fill(settings.BLACK)
 
+        
+
+        for star in stars:
+            star["y"] += star["speed"]
+
+            if star["y"] > settings.HEIGHT:
+                star["y"] = 0
+                star["x"] = random.randint(
+                    0,
+                    settings.WIDTH
+                )
+
+        for star in stars:
+            pygame.draw.circle(
+                screen,
+                settings.WHITE,
+                (int(star["x"]), int(star["y"])),
+                star["size"]
+            )
+
         if game_over:
             game_over_text = title_font.render(
                 "GAME OVER",
@@ -277,7 +308,7 @@ def main():
 
         for asteroid in asteroids:
             asteroid.draw(screen)
-            
+
         for explosion in explosions:
             explosion.draw(screen)
 
