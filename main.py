@@ -31,6 +31,7 @@ def main():
     asteroids = []
     bullets = []
     score = 0
+    lives = settings.PLAYER_LIVES
 
     for i in range(settings.ASTEROID_COUNT):
         x = random.randint(0, settings.WIDTH)
@@ -96,6 +97,27 @@ def main():
                     score += settings.SCORE_PER_ASTEROID
                     break
 
+        for asteroid in asteroids[:]:
+            distance = math.hypot(
+                spaceship.x - asteroid.x,
+                spaceship.y - asteroid.y
+            )
+
+            if distance < spaceship.radius + asteroid.radius:
+                lives -= 1
+
+                spaceship.x = settings.WIDTH // 2
+                spaceship.y = settings.HEIGHT // 2
+
+                spaceship.speed_x = 0
+                spaceship.speed_y = 0
+
+                asteroids.remove(asteroid)
+                break
+       
+        if lives <= 0:
+            running = False
+
         for asteroid in asteroids:
             asteroid.update()
 
@@ -110,6 +132,14 @@ def main():
         )
 
         screen.blit(score_text, (20, 20))
+
+        lives_text = font.render(
+            f"Жизни: {lives}",
+            True,
+            settings.WHITE
+        )
+
+        screen.blit(lives_text, (20, 60))
 
         for bullet in bullets:
             bullet.draw(screen)
