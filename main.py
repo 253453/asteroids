@@ -51,14 +51,42 @@ def main():
             200,
             60
         )
+
+        restart_button = pygame.Rect(
+            settings.WIDTH // 2 - 100,
+            settings.HEIGHT // 2 + 70,
+            200,
+            60
+        )
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
 
             elif event.type == pygame.MOUSEBUTTONDOWN:
-                if start_button.collidepoint(event.pos):
-                    if not game_started:
+                if not game_started and not game_over:
+                    if start_button.collidepoint(event.pos):
                         game_started = True
+
+                elif game_over:
+                    if restart_button.collidepoint(event.pos):
+                        score = 0
+                        lives = settings.PLAYER_LIVES
+
+                        spaceship = Spaceship(
+                            settings.WIDTH // 2,
+                            settings.HEIGHT // 2
+                        )
+
+                        asteroids = []
+                        bullets = []
+
+                        for i in range(settings.ASTEROID_COUNT):
+                            x = random.randint(0, settings.WIDTH)
+                            y = random.randint(0, settings.HEIGHT)
+                            asteroids.append(Asteroid(x, y))
+
+                        game_over = False
                         
                     
             elif (
@@ -155,6 +183,25 @@ def main():
             )
 
             screen.blit(game_over_text, game_over_rect)
+
+            pygame.draw.rect(
+                screen,
+                settings.GREEN,
+                restart_button,
+                2
+            )
+
+            restart_text = button_font.render(
+                "RESTART",
+                True,
+                settings.WHITE
+            )
+
+            restart_text_rect = restart_text.get_rect(
+                center=restart_button.center
+            )
+
+            screen.blit(restart_text, restart_text_rect)
 
             pygame.display.flip()
             clock.tick(settings.FPS)
