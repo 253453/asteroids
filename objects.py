@@ -5,6 +5,8 @@ import pygame
 
 import settings
 
+import random
+
 
 class Spaceship:
 
@@ -71,3 +73,57 @@ class Spaceship:
             rotated_points,
             2
         )
+
+
+class Asteroid:
+
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+        self.radius = random.randint(20, 45)
+
+        self.speed_x = random.uniform(-2, 2)
+        self.speed_y = random.uniform(-2, 2)
+
+        self.angle = 0
+        self.rotation_speed = random.uniform(-2, 2)
+
+        self.points = []
+
+        for _ in range(10):
+            distance = random.uniform(
+                self.radius * 0.7,
+                self.radius
+            )
+            self.points.append(distance)
+
+    def update(self):
+        self.x += self.speed_x
+        self.y += self.speed_y
+
+        self.angle += self.rotation_speed
+
+        self.x %= settings.WIDTH
+        self.y %= settings.HEIGHT
+
+    def draw(self, screen):
+        rotated_points = []
+
+        for i, distance in enumerate(self.points):
+            angle = math.radians(
+                self.angle + i * 360 / len(self.points)
+            )
+
+            point_x = self.x + math.cos(angle) * distance
+            point_y = self.y + math.sin(angle) * distance
+
+            rotated_points.append((point_x, point_y))
+
+        pygame.draw.polygon(
+            screen,
+            settings.WHITE,
+            rotated_points,
+            2
+        )
+
