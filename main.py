@@ -18,6 +18,8 @@ def main():
     )
     pygame.display.set_caption(settings.WINDOW_TITLE)
 
+    font = pygame.font.Font(None, 36)
+
     clock = pygame.time.Clock()
     running = True
 
@@ -28,6 +30,7 @@ def main():
 
     asteroids = []
     bullets = []
+    score = 0
 
     for i in range(settings.ASTEROID_COUNT):
         x = random.randint(0, settings.WIDTH)
@@ -79,12 +82,34 @@ def main():
             if bullet.lifetime <= 0:
                 bullets.remove(bullet)
 
+        for bullet in bullets[:]:
+            for asteroid in asteroids[:]:
+                distance = math.hypot(
+                    bullet.x - asteroid.x,
+                    bullet.y - asteroid.y
+                )
+
+                if distance < asteroid.radius + 3:
+                    bullets.remove(bullet)
+                    asteroids.remove(asteroid)
+
+                    score += settings.SCORE_PER_ASTEROID
+                    break
+
         for asteroid in asteroids:
             asteroid.update()
 
         screen.fill(settings.BLACK)
 
         spaceship.draw(screen)
+
+        score_text = font.render(
+            f"Счёт: {score}",
+            True,
+            settings.WHITE
+        )
+
+        screen.blit(score_text, (20, 20))
 
         for bullet in bullets:
             bullet.draw(screen)
