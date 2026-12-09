@@ -3,9 +3,11 @@ import pygame
 
 import settings
 
-from objects import Spaceship, Asteroid
+from objects import Spaceship, Asteroid, Bullet
 
 import random
+
+import math
 
 
 def main():
@@ -25,6 +27,7 @@ def main():
     )
 
     asteroids = []
+    bullets = []
 
     for i in range(settings.ASTEROID_COUNT):
         x = random.randint(0, settings.WIDTH)
@@ -36,6 +39,29 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+
+            elif (
+                event.type == pygame.KEYDOWN
+                and event.key == pygame.K_SPACE
+            ):
+                angle_rad = math.radians(spaceship.angle)
+
+                bullet_x = (
+                    spaceship.x
+                    + math.sin(angle_rad) * spaceship.radius
+                )
+                bullet_y = (
+                    spaceship.y
+                    - math.cos(angle_rad) * spaceship.radius
+                )
+
+                bullets.append(
+                    Bullet(
+                        bullet_x,
+                        bullet_y,
+                        spaceship.angle
+                    )
+                )
     
         keys = pygame.key.get_pressed()
         if keys[pygame.K_LEFT]:
@@ -47,12 +73,21 @@ def main():
 
         spaceship.update()
 
+        for bullet in bullets[:]:
+            bullet.update()
+
+            if bullet.lifetime <= 0:
+                bullets.remove(bullet)
+
         for asteroid in asteroids:
             asteroid.update()
 
         screen.fill(settings.BLACK)
 
         spaceship.draw(screen)
+
+        for bullet in bullets:
+            bullet.draw(screen)
 
         for asteroid in asteroids:
             asteroid.draw(screen)

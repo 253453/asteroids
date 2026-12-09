@@ -127,3 +127,41 @@ class Asteroid:
             2
         )
 
+
+
+class Bullet:
+
+    def __init__(self, x, y, angle):
+        self.x = x
+        self.y = y
+        self.angle = angle
+
+        angle_rad = math.radians(angle)
+
+        self.speed_x = (
+            math.sin(angle_rad) * settings.BULLET_SPEED
+        )
+        self.speed_y = (
+            -math.cos(angle_rad) * settings.BULLET_SPEED
+        )
+
+        self.lifetime = settings.BULLET_LIFETIME
+
+    def update(self):
+        self.x += self.speed_x
+        self.y += self.speed_y
+
+        self.x %= settings.WIDTH
+        self.y %= settings.HEIGHT
+
+        self.lifetime -= 1
+
+    def draw(self, screen):
+        pygame.draw.circle(
+            screen,
+            settings.GREEN,
+            (int(self.x), int(self.y)),
+            3
+        )
+
+
