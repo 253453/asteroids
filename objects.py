@@ -165,3 +165,26 @@ class Bullet:
         )
 
 
+
+class Explosion:
+
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+        self.radius = 5
+        self.max_radius = 40
+        self.lifetime = 20
+
+    def update(self):
+        self.radius += 2
+        self.lifetime -= 1
+
+    def draw(self, screen):
+        if self.lifetime > 0:
+            pygame.draw.circle(
+                screen,
+                settings.GREEN,
+                (int(self.x), int(self.y)),
+                self.radius,
+                2
+            )

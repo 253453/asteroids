@@ -3,7 +3,7 @@ import pygame
 
 import settings
 
-from objects import Spaceship, Asteroid, Bullet
+from objects import Spaceship, Asteroid, Bullet, Explosion
 
 import random
 
@@ -35,6 +35,7 @@ def main():
 
     asteroids = []
     bullets = []
+    explosions = []
     score = 0
     lives = settings.PLAYER_LIVES
 
@@ -136,6 +137,10 @@ def main():
                 )
 
                 if distance < asteroid.radius + 3:
+                    explosions.append(
+                        Explosion(asteroid.x, asteroid.y)
+                    )
+
                     bullets.remove(bullet)
                     asteroids.remove(asteroid)
 
@@ -165,6 +170,12 @@ def main():
 
         for asteroid in asteroids:
             asteroid.update()
+
+        for explosion in explosions[:]:
+            explosion.update()
+
+            if explosion.lifetime <= 0:
+                explosions.remove(explosion)
 
         screen.fill(settings.BLACK)
 
@@ -266,6 +277,9 @@ def main():
 
         for asteroid in asteroids:
             asteroid.draw(screen)
+            
+        for explosion in explosions:
+            explosion.draw(screen)
 
         pygame.display.flip()
 
